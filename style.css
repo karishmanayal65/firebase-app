@@ -1,0 +1,21 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #fff5e6;
+  }
+  h1 {
+    color: #d2691e;
+  }
+  .item, #cart, #details {
+    margin-top: 15px;
+  }
+  button {
+    background-color: #ffa500;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #ff8c00;
+  }
+  

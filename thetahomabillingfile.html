@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Billing - The Tahoma Stays</title>
+<style>
+    body { font-family: Arial; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { border-bottom: 1px dotted #000; padding: 4px; }
+    button { margin: 4px; padding: 10px; font-size: 16px; }
+    .logo { max-height: 60px; margin-bottom: 5px; }
+    .qr { max-height: 100px; margin-top: 10px; }
+    @media print {
+        .no-print, h4, button {
+            display: none !important;
+        }
+    }
+</style>
+</head>
+<body>
+<img alt="Logo" class="logo" src="your_logo.png"/>
+<h2>The Tahoma Stays</h2>
+<h3>Order #<span id="orderNum">001</span></h3>
+
+<table id="billTable">
+<tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr>
+</table>
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<!-- MENU START -->
+<div class="no-print">
+
+<h4>Maincourse Vegetarian</h4>
+<button onclick="addItem('Mixed Vegetable', 250)">Mixed Vegetable (₹250)</button>
+<button onclick="addItem('Aloo Gobi', 220)">Aloo Gobi (₹220)</button>
+<button onclick="addItem('Jeera Aloo', 200)">Jeera Aloo (₹200)</button>
+<button onclick="addItem('Bhindi Masala', 220)">Bhindi Masala (₹220)</button>
+<button onclick="addItem('Dum Aloo', 350)">Dum Aloo (₹350)</button>
+<button onclick="addItem('Kumaoni Kadi', 250)">Kumaoni Kadi (₹250)</button>
+<button onclick="addItem('Rajma Raseelo', 300)">Rajma Raseelo (₹300)</button>
+<button onclick="addItem('Daal Fry/Tadka', 250)">Daal Fry/Tadka (₹250)</button>
+<button onclick="addItem('Kadhai Paneer', 380)">Kadhai Paneer (₹380)</button>
+<button onclick="addItem('Shahi Paneer', 380)">Shahi Paneer (₹380)</button>
+<button onclick="addItem('Paneer Bhurji', 380)">Paneer Bhurji (₹380)</button>
+<button onclick="addItem('Mattar Paneer', 350)">Mattar Paneer (₹350)</button>
+
+<h4>Maincourse Non Veg</h4>
+<button onclick="addItem('Chicken Curry', 400)">Chicken Curry (₹400)</button>
+<button onclick="addItem('Kadahi Chicken', 450)">Kadahi Chicken (₹450)</button>
+<button onclick="addItem('Butter Chicken', 450)">Butter Chicken (₹450)</button>
+<button onclick="addItem('Mutton Curry', 500)">Mutton Curry (₹500)</button>
+<button onclick="addItem('Fish Curry', 350)">Fish Curry (₹350)</button>
+<button onclick="addItem('Egg Curry', 300)">Egg Curry (₹300)</button>
+<button onclick="addItem('Egg Bhurji', 250)">Egg Bhurji (₹250)</button>
+
+<h4>Salad and Raita</h4>
+<button onclick="addItem('Curd', 60)">Curd (₹60)</button>
+<button onclick="addItem('Pahadi Raita', 100)">Pahadi Raita (₹100)</button>
+<button onclick="addItem('Boondi Raita', 100)">Boondi Raita (₹100)</button>
+<button onclick="addItem('Vegetable Raita', 120)">Vegetable Raita (₹120)</button>
+<button onclick="addItem('Onion Salad', 60)">Onion Salad (₹60)</button>
+<button onclick="addItem('Green Salad', 100)">Green Salad (₹100)</button>
+<button onclick="addItem('Bhang Ki Chatni', 100)">Bhang Ki Chatni (₹100)</button>
+
+<h4>Rice and Roti</h4>
+<button onclick="addItem('Plain Rice', 140)">Plain Rice (₹140)</button>
+<button onclick="addItem('Jeera Rice', 160)">Jeera Rice (₹160)</button>
+<button onclick="addItem('Veg Pulao', 220)">Veg Pulao (₹220)</button>
+<button onclick="addItem('Tawa Roti', 25)">Tawa Roti (₹25)</button>
+<button onclick="addItem('Medwa Roti', 50)">Medwa Roti (₹50)</button>
+
+<h4>Desserts</h4>
+<button onclick="addItem('Gulab Jamun', 50)">Gulab Jamun (₹50)</button>
+<button onclick="addItem('Sooji Halwa', 250)">Sooji Halwa (₹250)</button>
+<button onclick="addItem('Kheer', 250)">Kheer (₹250)</button>
+
+<h4>Beverages</h4>
+<button onclick="addItem('Tea', 50)">Tea (₹50)</button>
+<button onclick="addItem('Green Tea', 60)">Green Tea (₹60)</button>
+<button onclick="addItem('Coffee', 60)">Coffee (₹60)</button>
+<button onclick="addItem('BlackCoffee', 40)">Coffee (₹60)</button>
+<button onclick="addItem('Milk', 70)">Milk (₹70)</button>
+<button onclick="addItem('Cold Coffee', 120)">Cold Coffee (₹120)</button>
+<button onclick="addItem('Fresh Lime', 100)">Fresh Lime (₹60/100)</button>
+<button onclick="addItem('Lassi / Choach', 100)">Lassi / Choach (₹100)</button>
+<button onclick="addItem('Buranch Squash', 60)">Buranch Squash (₹60)</button>
+<button onclick="addItem('Mineral Water', 40)">Mineral Water (₹40)</button>
+<button onclick="addItem('Cold Drink', 60)">Cold Drink (₹60)</button>
+<button onclick="addItem('Soda', 50)">Soda (₹50)</button>
+<button onclick="addItem('Ice Bucket', 50)">Ice Bucket (₹50)</button>
+<button onclick="addItem('Milk Shake', 120)">Milk Shake (₹120)</button>
+
+<h4>Breakfast</h4>
+<button onclick="addItem('Parantha (Aloo/Gobi/Aloo Pyaz)', 120)">Parantha (₹120)</button>
+<button onclick="addItem('Combo (2 Pratha-Curd-Butter)', 280)">Combo (₹280)</button>
+<button onclick="addItem('Paneer Parantha', 150)">Paneer Parantha (₹150)</button>
+<button onclick="addItem('Aloo Bhaji and Poori (4 pcs)', 220)">Aloo Bhaji and Poori (₹220)</button>
+<button onclick="addItem('Poha', 150)">Poha (₹150)</button>
+<button onclick="addItem('Chole and Bhature (2pcs)', 250)">Chole and Bhature (₹250)</button>
+<button onclick="addItem('Vegetable Sandwich (2pcs)', 150)">Veg Sandwich (₹150)</button>
+<button onclick="addItem('Grilled Sandwich (2pcs)', 140)">Grilled Sandwich (₹140)</button>
+<button onclick="addItem('Butter / Jam Toast (2 slice)', 100)">Toast (₹100)</button>
+<button onclick="addItem('Corn Flakes with Milk', 120)">Corn Flakes (₹120)</button>
+<button onclick="addItem('Half Fried Egg & Bread Slice (2pcs)', 140)">Half Fried Egg (₹140)</button>
+<button onclick="addItem('Boiled Egg (2pcs)', 70)">Boiled Egg (₹70)</button>
+<button onclick="addItem('Omelet (Plain/Onion/Vegetable)', 150)">Omelet (₹150)</button>
+
+<h4>Extras</h4>
+<button onclick="addItem('Curd', 60)">Curd (₹60)</button>
+<button onclick="addItem('Butter', 40)">Butter (₹40)</button>
+<button onclick="addItem('Extra Poori (2pcs)', 40)">Extra Poori (₹40)</button>
+<button onclick="addItem('Extra Bhatura (1pcs)', 40)">Extra Bhatura (₹40)</button>
+
+<h4>Snacks</h4>
+<button onclick="addItem('Veg. Assorted Pakora', 200)">Pakora (₹200)</button>
+<button onclick="addItem('Paneer Pakora', 250)">Paneer Pakora (₹250)</button>
+<button onclick="addItem('Plain Maggi', 100)">Plain Maggi (₹100)</button>
+<button onclick="addItem('Veg Maggi', 150)">Veg Maggi (₹150)</button>
+<button onclick="addItem('Peanut Masala', 120)">Peanut Masala (₹120)</button>
+<button onclick="addItem('Plain Papad', 35)">Plain Papad (₹35)</button>
+<button onclick="addItem('Masala Papad', 70)">Masala Papad (₹70)</button>
+<button onclick="addItem('Finger Chips', 180)">Finger Chips (₹180)</button>
+<button onclick="addItem('Veg Burger', 150)">Veg Burger (₹150)</button>
+<button onclick="addItem('Chicken Burger', 200)">Chicken Burger (₹200)</button>
+
+<h4>Chinese</h4>
+<button onclick="addItem('Chilly Chicken', 380)">Chilly Chicken (₹380)</button>
+<button onclick="addItem('Chilly Paneer', 350)">Chilly Paneer (₹350)</button>
+
+<h4>Soup</h4>
+<button onclick="addItem('Tomato Soup', 150)">Tomato Soup (₹150)</button>
+<button onclick="addItem('Mushroom Soup', 180)">Mushroom Soup (₹180)</button>
+<button onclick="addItem('Sweet Corn', 180)">Sweet Corn (₹180)</button>
+<button onclick="addItem('Hot and Sour', 180)">Hot and Sour (₹180)</button>
+<button onclick="addItem('Veg Manchow Soup', 200)">Veg Manchow (₹200)</button>
+<button onclick="addItem('Chicken Soup', 200)">Chicken Soup (₹200)</button>
+
+<h4>Kumaoni</h4>
+<button onclick="addItem('Bhatt Ki Churkani', 350)">Bhatt Ki Churkani (₹350)</button>
+<button onclick="addItem('Bhatt ke Dubke', 350)">Bhatt ke Dubke (₹350)</button>
+<button onclick="addItem('Cholai Ka Saag', 320)">Cholai Ka Saag (₹320)</button>
+<button onclick="addItem('Aloo Badi', 280)">Aloo Badi (₹280)</button>
+<button onclick="addItem('Kumaoni Saag', 300)">Kumaoni Saag (₹300)</button>
+<button onclick="addItem('Kumaoni Chicken', 450)">Kumaoni Chicken (₹450)</button>
+<button onclick="addItem('Kumaoni Mutton', 550)">Kumaoni Mutton (₹550)</button>
+<button onclick="addItem('Makka Ki Roti', 100)">Makka Ki Roti (₹100)</button>
+<button onclick="addItem('Madwa Ki Roti', 100)">Madwa Ki Roti (₹100)</button>
+<button onclick="addItem('Kumaoni Paneer', 350)">Kumaoni Paneer (₹350)</button>
+<button onclick="addItem('BornFire', 1500/per Night)">BornFire (₹1500)</button>
+
+</div>
+<!-- MENU END -->
+
+<br/>
+<button class="no-print" onclick="window.print()">🖨️ Print Bill</button>
+<br/>
+<img alt="Scan to Pay" class="qr" src="your_qr.png"/>
+<p>Scan QR to Pay</p>
+
+<script>
+let orderCount = 2;
+document.getElementById('orderNum').textContent = orderCount.toString().padStart(3, '0');
+
+let total = 0;
+const table = document.getElementById("billTable");
+const totalField = document.getElementById("total");
+const items = {};
+
+function addItem(name, price) {
+    if (!items[name]) {
+        items[name] = { qty: 1, price: price };
+        const row = table.insertRow(-1);
+        row.id = name.replace(/\s+/g, '-');
+        row.innerHTML = `
+            <td>${name}</td>
+            <td><span>${items[name].qty}</span> 
+                <button onclick="incrementItem('${name}')">+</button>
+            </td>
+            <td>₹${price}</td>
+            <td>₹${price}</td>`;
+    } else {
+        incrementItem(name);
+    }
+    total += price;
+    totalField.innerText = total;
+}
+
+function incrementItem(name) {
+    const price = items[name].price;
+    items[name].qty += 1;
+    const row = document.getElementById(name.replace(/\s+/g, '-'));
+    row.cells[1].innerHTML = `<span>${items[name].qty}</span> 
+        <button onclick="incrementItem('${name}')">+</button>`;
+    row.cells[3].innerText = "₹" + (items[name].qty * price);
+    total += price;
+    totalField.innerText = total;
+}
+</script>
+</body>
+</html>

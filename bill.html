@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Bill</title>
+  <style>
+    body {
+      font-family: monospace;
+      width: 300px;
+      margin: auto;
+    }
+    h2, h4, p {
+      text-align: center;
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    td, th {
+      padding: 4px 0;
+    }
+    th {
+      border-bottom: 1px solid #000;
+    }
+    tfoot td {
+      border-top: 1px solid #000;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body onload="window.print()">
+  <h2>CUSTOMER BILL</h2>
+  <p>16-May-2025</p>
+  <hr>
+  <table>
+    <thead>
+      <tr>
+        <th align="left">Item</th>
+        <th align="right">Qty</th>
+        <th align="right">Rate</th>
+        <th align="right">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Dal Tadka</td><td align="right">2</td><td align="right">250</td><td align="right">500</td></tr>
+      <tr><td>Mix Veg</td><td align="right">1</td><td align="right">250</td><td align="right">250</td></tr>
+      <tr><td>Papad</td><td align="right">10</td><td align="right">35</td><td align="right">350</td></tr>
+      <tr><td>Gulab Jamun</td><td align="right">1</td><td align="right">50</td><td align="right">50</td></tr>
+      <tr><td>Butter Roti</td><td align="right">24</td><td align="right">25</td><td align="right">600</td></tr>
+      <tr><td>Madwa Roti</td><td align="right">1</td><td align="right">50</td><td align="right">50</td></tr>
+      <tr><td>Chai</td><td align="right">6</td><td align="right">50</td><td align="right">300</td></tr>
+      <tr><td>Anda Burji</td><td align="right">1</td><td align="right">250</td><td align="right">250</td></tr>
+      <tr><td>Soda</td><td align="right">4</td><td align="right">50</td><td align="right">200</td></tr>
+      <tr><td>Omlet</td><td align="right">1</td><td align="right">150</td><td align="right">150</td></tr>
+      <tr><td>Pani</td><td align="right">6</td><td align="right">40</td><td align="right">240</td></tr>
+      <tr><td>Shahi Paneer</td><td align="right">1</td><td align="right">380</td><td align="right">380</td></tr>
+      <tr><td>Kadi</td><td align="right">1</td><td align="right">250</td><td align="right">250</td></tr>
+      <tr><td>Pahadi Paneer</td><td align="right">1</td><td align="right">350</td><td align="right">350</td></tr>
+      <tr><td>Peanut Masala</td><td align="right">1</td><td align="right">120</td><td align="right">120</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">TOTAL</td><td align="right">₹4090</td></tr>
+    </tfoot>
+  </table>
+  <hr>
+  <p>Thank you! Visit again 😊</p>
+</body>
+</html>

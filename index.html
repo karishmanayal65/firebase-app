@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>The Tahoma Stays - Food Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Welcome to The Tahoma Kitchen</h1>
+
+  <div id="menu">
+    <h2>Menu</h2>
+    <div class="item">
+      <span>Momos - ₹100</span>
+      <button onclick="addToCart('Momos', 100)">Add</button>
+    </div>
+    <div class="item">
+      <span>Maggi - ₹80</span>
+      <button onclick="addToCart('Maggi', 80)">Add</button>
+    </div>
+    <div class="item">
+      <span>Lemon Tea - ₹60</span>
+      <button onclick="addToCart('Lemon Tea', 60)">Add</button>
+    </div>
+  </div>
+
+  <div id="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p>Total: ₹<span id="total">0</span></p>
+  </div>
+
+  <div id="details">
+    <input type="text" id="name" placeholder="Your Name or Room No." required />
+    <button onclick="placeOrder()">Place Order</button>
+  </div>
+
+  <!-- Firebase SDKs (Compat version, simpler to use) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Config -->
+  <script>
+    const firebaseConfig = {
+    apiKey: "AIzaSyBesxqLvloAL77-QbaRxMPPEsrC7eamEq4",
+    authDomain: "the-tahoma.firebaseapp.com",
+    projectId: "the-tahoma",
+    storageBucket: "the-tahoma.firebasestorage.app",
+    messagingSenderId: "942825975328",
+    appId: "1:942825975328:web:e31e7616b5a85163069645",
+    measurementId: "G-VZQNJTH4WL" // Replace with actual
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+
+  <!-- Your ordering script -->
+  <script src="script.js"></script>
+
+</body>
+</html>
